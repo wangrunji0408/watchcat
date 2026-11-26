@@ -882,6 +882,17 @@ test('uses the published GPT-6 Astra standard and long-context prices', () => {
   assert.equal(long.cost.usd, 83.5);
 });
 
+test('prices Claude Fable and Mythos 5.2 including fast mode', () => {
+  for (const model of ['anthropic/claude-fable-5-2', 'claude-mythos-5.2']) {
+    const price = priceForModel(model);
+    assert.deepEqual([price.name, price.input, price.cacheWrite5m, price.cacheWrite1h, price.cached, price.output],
+      ['Claude Fable/Mythos 5.2', 8, 10, 16, .2, 40]);
+    const fast = priceForModel(model, { speed: 'fast' });
+    assert.deepEqual([fast.input, fast.cacheWrite5m, fast.cacheWrite1h, fast.cached, fast.output],
+      [16, 20, 32, .4, 80]);
+  }
+});
+
 test('uses the reduced cache-read price for Claude Fable 5.1', () => {
   const price = priceForModel('anthropic/claude-fable-5-1');
   assert.deepEqual(

@@ -112,6 +112,8 @@ const MODEL_PRICES = [
   { test: /gpt[-.]5[-.]4[-.]pro(?:\b|$)/, name: 'GPT 5.4 Pro', input: 30, output: 180, long: [60, null, 270] },
   { test: /gpt[-.]5[-.]4(?:\b|$)/, name: 'GPT 5.4', input: 2.5, cached: .25, output: 15, long: [5, .5, 22.5] },
   { test: /gpt[-.]5[-.]3[-.]codex(?:\b|$)/, name: 'GPT 5.3 Codex', input: 1.75, cached: .175, output: 14 },
+  // https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 (verified 2026-11-26)
+  { test: /(?:fable|mythos)[-.]5[-.]2(?:\b|$)/, name: 'Claude Fable/Mythos 5.2', input: 8, cacheWrite5m: 10, cacheWrite1h: 16, cached: .2, output: 40 },
   { test: /(?:fable|mythos)[-.]5[-.]1(?:\b|$)/, name: 'Claude Fable/Mythos 5.1', input: 10, cacheWrite5m: 12.5, cacheWrite1h: 20, cached: .25, output: 50 },
   { test: /(?:fable|mythos)[-.]5(?:\b|$)/, name: 'Claude Fable/Mythos 5', input: 10, cacheWrite5m: 12.5, cacheWrite1h: 20, cached: 1, output: 50 },
   { test: /opus[-.]5[-.]5(?:\b|$)/, name: 'Claude Opus 5.5', input: 4, cacheWrite5m: 5, cacheWrite1h: 8, cached: .2, output: 20 },
@@ -224,8 +226,10 @@ function priceForModel(model, usage = {}, now = new Date()) {
   if (!price) return null;
   price = { ...price };
 
-  // Claude Opus fast mode 和 US-only inference 使用官方对应倍率。
-  if (usage.speed === 'fast' && /opus[-.]5[-.]5(?:\b|$)/.test(normalized)) {
+  // Claude fast mode 和 US-only inference 使用官方对应倍率。
+  if (usage.speed === 'fast' && /(?:fable|mythos)[-.]5[-.]2(?:\b|$)/.test(normalized)) {
+    Object.assign(price, { input: 16, output: 80, cacheWrite5m: 20, cacheWrite1h: 32, cached: .4 });
+  } else if (usage.speed === 'fast' && /opus[-.]5[-.]5(?:\b|$)/.test(normalized)) {
     Object.assign(price, { input: 8, output: 40, cacheWrite5m: 10, cacheWrite1h: 16, cached: .4 });
   } else if (usage.speed === 'fast' && /opus[-.](?:4[-.]8|5)(?:\b|$)/.test(normalized)) {
     Object.assign(price, { input: 10, output: 50, cacheWrite5m: 12.5, cacheWrite1h: 20, cached: 1 });
