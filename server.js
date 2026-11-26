@@ -96,6 +96,9 @@ function truncateBlock(s, n) {
 // Kimi: https://platform.kimi.com/docs/pricing
 const MODEL_PRICES = [
   { test: /^codex-auto-review$/, name: 'Codex auto-review', input: .15, cached: .003, output: .6 },
+  // GPT-6.2 Standard API prices verified 2026-11-18.
+  { test: /gpt[-.]6[-.]2[-.]astra(?:\b|$)/, name: 'GPT-6.2 Astra', input: 8, cached: .4, cacheWrite5m: 10, cacheWrite1h: 10, output: 40, long: [16, .8, 60], longCacheWrite5m: 20, longCacheWrite1h: 20 },
+  { test: /gpt[-.]6[-.]2[-.]sol(?:\b|$)/, name: 'GPT-6.2 Sol', input: 2, cached: .1, cacheWrite5m: 2.5, cacheWrite1h: 2.5, output: 10, long: [4, .2, 15], longCacheWrite5m: 5, longCacheWrite1h: 5 },
   { test: /gpt[-.]6[-.]1[-.]terra(?:\b|$)/, name: 'GPT-6.1 Terra', input: 1, cached: .05, cacheWrite5m: 1.25, cacheWrite1h: 1.25, output: 5, long: [2, .1, 7.5], longCacheWrite5m: 2.5, longCacheWrite1h: 2.5 },
   { test: /gpt[-.]6[-.]1[-.]sol(?:\b|$)/, name: 'GPT-6.1 Sol', input: 2, cached: .1, cacheWrite5m: 2.5, cacheWrite1h: 2.5, output: 10 },
   { test: /gpt[-.]6[-.]luna(?:\b|$)/, name: 'GPT-6 Luna', input: .1, cached: .01, cacheWrite5m: .125, cacheWrite1h: .125, output: .5 },

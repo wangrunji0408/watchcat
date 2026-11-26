@@ -861,6 +861,22 @@ test('uses the published Gemini 3.6 Flash prices', () => {
   assert.deepEqual([raised.input, raised.cached, raised.output], [1.5, .15, 7.5]);
 });
 
+test('prices GPT-6.2 models at standard and long-context rates', () => {
+  for (const [model, name, input, cached, write, output, long, longWrite] of [
+    ['gpt-6.2-astra', 'GPT-6.2 Astra', 8, .4, 10, 40, [16, .8, 60], 20],
+    ['gpt-6.2-sol', 'GPT-6.2 Sol', 2, .1, 2.5, 10, [4, .2, 15], 5],
+  ]) {
+    const price = priceForModel('openai/' + model);
+    assert.deepEqual([price.name, price.input, price.cached, price.cacheWrite5m, price.output, price.long, price.longCacheWrite5m],
+      [name, input, cached, write, output, long, longWrite]);
+    for (const [tokens, expected] of [[272_000, input], [272_001, long[0]]]) {
+      const usage = normalizedUsage({ input_tokens: tokens }, 'codex');
+      const cost = summarizeUsageRecords([{ model, usage }]).cost.usd;
+      assert.ok(Math.abs(cost - tokens * expected / 1_000_000) < 1e-10);
+    }
+  }
+});
+
 test('uses the published GPT-6 Astra standard and long-context prices', () => {
   const price = priceForModel('openai/gpt-6-astra');
   assert.deepEqual(
