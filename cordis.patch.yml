@@ -1,0 +1,3 @@
+- insert:
+    - id: watchcat
+      name: '@local/watchcat'

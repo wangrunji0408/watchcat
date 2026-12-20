@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WatchCat",
+    "description": "Read-only view of other agent harness sessions on this machine and configured remote SSH hosts, inside DSH. The WatchCat panel lists Claude Code, Codex, Kimi Code, Cetus, OpenClaw, and Hermes sessions grouped by workspace and shows each conversation, reasoning, tool call, and tool result as recorded. The plugin reads the local session logs itself: locally it reads logs directly; when remote SSH hosts are configured it runs the local ssh client for Claude Code, Codex, and DSH logs on those hosts and caches copies locally, never writing remotely. never writes a log, and never sends a model request. Subagent transcripts are reached from their parent's events, and images are shown inline and videos use a native player. The same panel also has an estimated usage dashboard with cost/token modes, day-range filters, daily model stacks, model share, an activity heatmap, and top workspaces.",
+    "detail": "docs/DETAIL.md"
+  }
+}

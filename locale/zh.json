@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WatchCat",
+    "description": "在 DSH 中只读查看本机及远程 SSH 主机上其它 Agent Harness 的会话。侧边栏的「WatchCat」面板按工作区列出 Claude Code、Codex、Kimi Code、Cetus、OpenClaw 和 Hermes 的会话，并按记录显示对话、思考、工具调用与工具结果。插件自己读取本机会话日志：默认只读本地日志；配置远程 SSH 主机后，通过本机 ssh 读取远端的 Claude Code / Codex / DSH 日志并在本地缓存，远端不会被写入。不写入任何日志，也不发起模型请求。子代理的记录会出现在父会话的事件里，日志中的图片会内联显示，视频使用原生播放器。面板还带有估算用量看板，支持费用 / Token 口径与时间范围切换、按模型堆叠的每日用量、模型占比、活跃度热力图和工作区 Top 10。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

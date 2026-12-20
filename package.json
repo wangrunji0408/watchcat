@@ -1,14 +1,36 @@
 {
-  "name": "watchcat",
-  "version": "0.1.0",
-  "description": "A LAN-accessible Agent session monitor",
-  "main": "server.js",
+  "name": "@local/watchcat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only DSH panel for the other agent harness session logs on this machine, grouped by workspace.",
   "scripts": {
-    "start": "node server.js",
     "test": "node --test"
   },
-  "dependencies": {
-    "marked": "15.0.12"
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
-  "engines": { "node": ">=18" }
+  "files": [
+    "index.js",
+    "client.js",
+    "reader",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
 }
